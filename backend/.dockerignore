@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment files (use .env.docker instead)
+.env
+.env.*
+!.env.example
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+alembic_error.log
+
+# Jobs directory (runtime data)
+jobs/*
+
+# Git
+.git/
+.gitignore
+
+# Documentation (Keep these for in-app help/viva)
+# docs/
+# guide/
+# *.md
+
+# Tests
+tests/

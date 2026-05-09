@@ -1,0 +1,94 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-7.4.3, pluggy-1.6.0 -- C:\Users\PMLS\Desktop\project v2t\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\PMLS\Desktop\project v2t\backend
+plugins: anyio-3.7.1, asyncio-0.21.1, cov-4.1.0
+asyncio: mode=Mode.STRICT
+collecting ... collected 20 items
+
+tests/test_user.py::TestGetUserProfile::test_get_profile_success PASSED  [  5%]
+tests/test_user.py::TestGetUserProfile::test_get_profile_no_token PASSED [ 10%]
+tests/test_user.py::TestGetUserProfile::test_get_profile_invalid_token PASSED [ 15%]
+tests/test_user.py::TestUpdateUserProfile::test_update_email_success PASSED [ 20%]
+tests/test_user.py::TestUpdateUserProfile::test_update_username_success PASSED [ 25%]
+tests/test_user.py::TestUpdateUserProfile::test_update_both_success PASSED [ 30%]
+tests/test_user.py::TestUpdateUserProfile::test_update_duplicate_email PASSED [ 35%]
+tests/test_user.py::TestUpdateUserProfile::test_update_duplicate_username PASSED [ 40%]
+tests/test_user.py::TestUpdateUserProfile::test_update_invalid_username_too_short PASSED [ 45%]
+tests/test_user.py::TestUpdateUserProfile::test_update_invalid_username_too_long PASSED [ 50%]
+tests/test_user.py::TestUpdateUserProfile::test_update_no_token PASSED   [ 55%]
+tests/test_user.py::TestUpdateUserProfile::test_update_no_fields PASSED  [ 60%]
+tests/test_user.py::TestGetUserStats::test_get_stats_no_jobs PASSED      [ 65%]
+tests/test_user.py::TestGetUserStats::test_get_stats_with_jobs PASSED    [ 70%]
+tests/test_user.py::TestGetUserStats::test_get_stats_completed_jobs_only PASSED [ 75%]
+tests/test_user.py::TestGetUserStats::test_get_stats_failed_jobs_only PASSED [ 80%]
+tests/test_user.py::TestGetUserStats::test_get_stats_video_duration_calculation PASSED [ 85%]
+tests/test_user.py::TestGetUserStats::test_get_stats_account_age PASSED  [ 90%]
+tests/test_user.py::TestGetUserStats::test_get_stats_no_token PASSED     [ 95%]
+tests/test_user.py::TestGetUserStats::test_get_stats_invalid_token PASSED [100%]
+
+============================== warnings summary ===============================
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\pydantic\_internal\_config.py:268: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+main.py:49
+  C:\Users\PMLS\Desktop\project v2t\backend\main.py:49: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+..\venv\Lib\site-packages\fastapi\applications.py:4547
+..\venv\Lib\site-packages\fastapi\applications.py:4547
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\fastapi\applications.py:4547: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+main.py:57
+  C:\Users\PMLS\Desktop\project v2t\backend\main.py:57: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+tests/test_user.py: 99 warnings
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\sqlalchemy\sql\schema.py:3592: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/test_user.py: 17 warnings
+  C:\Users\PMLS\Desktop\project v2t\backend\core\security.py:64: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + expires_delta
+
+tests/test_user.py: 17 warnings
+  C:\Users\PMLS\Desktop\project v2t\backend\core\security.py:119: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+
+tests/test_user.py: 17 warnings
+  C:\Users\PMLS\Desktop\project v2t\backend\api\auth.py:140: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    refresh_token_expires = datetime.utcnow() + timedelta(
+
+tests/test_user.py::TestGetUserStats::test_get_stats_no_jobs
+tests/test_user.py::TestGetUserStats::test_get_stats_with_jobs
+tests/test_user.py::TestGetUserStats::test_get_stats_completed_jobs_only
+tests/test_user.py::TestGetUserStats::test_get_stats_failed_jobs_only
+tests/test_user.py::TestGetUserStats::test_get_stats_video_duration_calculation
+tests/test_user.py::TestGetUserStats::test_get_stats_account_age
+  C:\Users\PMLS\Desktop\project v2t\backend\api\user.py:164: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    account_age = datetime.utcnow() - current_user.created_at
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 20 passed, 166 warnings in 22.82s ======================

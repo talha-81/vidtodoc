@@ -1,0 +1,120 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.1, pluggy-1.6.0 -- C:\Users\PMLS\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\PMLS\Desktop\project v2t\backend
+plugins: anyio-4.10.0, cov-7.0.0
+collecting ... collected 13 items
+
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_success PASSED [  7%]
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_no_token PASSED [ 15%]
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_invalid_token PASSED [ 23%]
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_invalid_url PASSED [ 30%]
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_success PASSED [ 38%]
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_invalid_job_id PASSED [ 46%]
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_invalid_uuid_format PASSED [ 53%]
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_no_token PASSED [ 61%]
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_success PASSED [ 69%]
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_job_not_completed PASSED [ 76%]
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_job_not_found PASSED [ 84%]
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_tutorial_not_found PASSED [ 92%]
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_no_token PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\formparsers.py:10
+  C:\Users\PMLS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\formparsers.py:10: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+core\config.py:12
+  C:\Users\PMLS\Desktop\project v2t\backend\core\config.py:12: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class Settings(BaseSettings):
+
+models\schemas.py:42
+  C:\Users\PMLS\Desktop\project v2t\backend\models\schemas.py:42: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class TutorialStepResponse(BaseModel):
+
+models\schemas.py:55
+  C:\Users\PMLS\Desktop\project v2t\backend\models\schemas.py:55: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class TutorialResponse(BaseModel):
+
+models\schemas.py:142
+  C:\Users\PMLS\Desktop\project v2t\backend\models\schemas.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class UserResponse(BaseModel):
+
+models\schemas.py:188
+  C:\Users\PMLS\Desktop\project v2t\backend\models\schemas.py:188: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class UserProfileUpdate(BaseModel):
+
+models\schemas.py:200
+  C:\Users\PMLS\Desktop\project v2t\backend\models\schemas.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class UserStatsResponse(BaseModel):
+
+main.py:49
+  C:\Users\PMLS\Desktop\project v2t\backend\main.py:49: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+..\..\..\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:4495
+..\..\..\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:4495
+  C:\Users\PMLS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+main.py:57
+  C:\Users\PMLS\Desktop\project v2t\backend\main.py:57: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+tests/test_video_processing.py: 46 warnings
+  C:\Users\PMLS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sqlalchemy\sql\schema.py:3592: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_success
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_invalid_url
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_success
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_invalid_job_id
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_invalid_uuid_format
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_success
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_job_not_completed
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_job_not_found
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_tutorial_not_found
+  C:\Users\PMLS\Desktop\project v2t\backend\core\security.py:64: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + expires_delta
+
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_success
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_invalid_url
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_success
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_invalid_job_id
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_invalid_uuid_format
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_success
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_job_not_completed
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_job_not_found
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_tutorial_not_found
+  C:\Users\PMLS\Desktop\project v2t\backend\core\security.py:119: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_success
+tests/test_video_processing.py::TestProcessEndpoint::test_process_video_invalid_url
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_success
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_invalid_job_id
+tests/test_video_processing.py::TestStatusEndpoint::test_get_status_invalid_uuid_format
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_success
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_job_not_completed
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_job_not_found
+tests/test_video_processing.py::TestTutorialDataEndpoint::test_get_tutorial_data_tutorial_not_found
+  C:\Users\PMLS\Desktop\project v2t\backend\api\auth.py:140: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    refresh_token_expires = datetime.utcnow() + timedelta(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 13 passed, 84 warnings in 27.61s =======================

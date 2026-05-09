@@ -1,0 +1,16 @@
+======================================== test session starts ========================================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\PMLS\Desktop\project v2t\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\PMLS\Desktop\project v2t\backend\tests
+configfile: pytest.ini
+plugins: anyio-3.7.1, locust-2.43.0, asyncio-0.21.1, cov-4.1.0
+asyncio: mode=Mode.STRICT
+collected 5 items                                                                                    
+
+tests\integration\test_email_verification.py::test_register_triggers_verification_email PASSED [ 20%]
+tests\integration\test_email_verification.py::test_verify_email_success PASSED                 [ 40%]
+tests\integration\test_email_verification.py::test_verify_email_invalid_token PASSED           [ 60%]
+tests\integration\test_email_verification.py::test_resend_verification PASSED                  [ 80%]
+tests\integration\test_email_verification.py::test_forgot_password_and_reset PASSED            [100%]
+
+======================================== 5 passed in 10.15s =========================================

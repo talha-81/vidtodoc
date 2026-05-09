@@ -1,0 +1,5 @@
+2026-01-02 10:43:03,352 - INFO - Starting load test with 50 concurrent users, 20 requests each.
+2026-01-02 10:43:07,577 - INFO - Load test completed in 4.22s
+2026-01-02 10:43:07,578 - INFO - Average duration per user session: 2.88s
+2026-01-02 10:43:07,578 - INFO - Total requests: 1000
+2026-01-02 10:43:07,580 - INFO - Requests per second (approx): 236.80

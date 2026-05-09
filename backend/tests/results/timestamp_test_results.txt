@@ -1,0 +1,20 @@
+======================================== test session starts ========================================
+platform win32 -- Python 3.12.10, pytest-7.4.3, pluggy-1.6.0 -- C:\Users\PMLS\Desktop\project v2t\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\PMLS\Desktop\project v2t\backend
+plugins: anyio-3.7.1, asyncio-0.21.1, cov-4.1.0
+asyncio: mode=Mode.STRICT
+collected 4 items                                                                                    
+
+tests/test_timestamp_parsing.py::TestTimestampParsing::test_parse_hh_mm_ss PASSED              [ 25%]
+tests/test_timestamp_parsing.py::TestTimestampParsing::test_parse_mm_ss PASSED                 [ 50%]
+tests/test_timestamp_parsing.py::TestTimestampParsing::test_parse_float_string PASSED          [ 75%]
+tests/test_timestamp_parsing.py::TestTimestampParsing::test_fallback_to_zero PASSED            [100%]
+
+========================================= warnings summary ========================================== 
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\pydantic\_internal\_config.py:268: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================================== 4 passed, 1 warning in 9.24s ====================================

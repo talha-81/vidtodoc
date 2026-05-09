@@ -1,0 +1,181 @@
+
+======================================================================
+  DATABASE TEST SUITE
+======================================================================
+
+Backend Database Test Execution and Validation
+
+======================================================================
+  IMPORT CHECK
+======================================================================
+
+Importing models...
+✓ Models imported
+Importing repositories...
+✓ Repositories imported
+
+======================================================================
+  DATABASE CONNECTION CHECK
+======================================================================
+
+Testing connection to: postgresql://postgres:zoro@localhost:5432/vid2doc_test
+✓ Database connection successful
+
+======================================================================
+  DATABASE TESTS
+======================================================================
+
+▶ Database Models Tests...
+✓ Database Models Tests - PASSED
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-7.4.3, pluggy-1.6.0 -- C:\Users\PMLS\Desktop\project v2t\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: c:\Users\PMLS\Desktop\project v2t\backend
+plugins: anyio-3.7.1, asyncio-0.21.1, cov-4.1.0
+asyncio: mode=Mode.STRICT
+collecting ... collected 13 items
+
+tests/test_database_models.py::TestJobModel::test_create_job PASSED      [  7%]
+tests/test_database_models.py::TestJobModel::test_job_status_enum PASSED [ 15%]
+tests/test_database_models.py::TestJobModel::test_job_progress_update PASSED [ 23%]
+tests/test_database_models.py::TestJobModel::test_job_with_video_title PASSED [ 30%]
+tests/test_database_models.py::TestJobModel::test_job_failure PASSED     [ 38%]
+tests/test_database_models.py::TestTutorialModel::test_create_tutorial PASSED [ 46%]
+tests/test_database_models.py::TestTutorialModel::test_tutorial_job_relationship PASSED [ 53%]
+tests/test_database_models.py::TestTutorialModel::test_tutorial_with_steps PASSED [ 61%]
+tests/test_database_models.py::TestTutorialStepModel::test_create_tutorial_step PASSED [ 69%]
+tests/test_database_models.py::TestTutorialStepModel::test_step_ordering PASSED [ 76%]
+tests/test_database_models.py::TestUserModel::test_create_user PASSED    [ 84%]
+tests/test_database_models.py::TestUserModel::test_user_unique_email PASSED [ 92%]
+tests/test_database_models.py::TestUsageMetricModel::test_create_usage_metric PASSED [100%]
+
+============================== warnings summary ===============================
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\pydantic\_internal\_config.py:268: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+tests/test_database_models.py: 55 warnings
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\sqlalchemy\sql\schema.py:3592: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 13 passed, 56 warnings in 3.98s =======================
+
+▶ Repository Tests...
+✓ Repository Tests - PASSED
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-7.4.3, pluggy-1.6.0 -- C:\Users\PMLS\Desktop\project v2t\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: c:\Users\PMLS\Desktop\project v2t\backend
+plugins: anyio-3.7.1, asyncio-0.21.1, cov-4.1.0
+asyncio: mode=Mode.STRICT
+collecting ... collected 19 items
+
+tests/test_database_repositories.py::TestJobRepository::test_create_job PASSED [  5%]
+tests/test_database_repositories.py::TestJobRepository::test_get_job PASSED [ 10%]
+tests/test_database_repositories.py::TestJobRepository::test_get_nonexistent_job PASSED [ 15%]
+tests/test_database_repositories.py::TestJobRepository::test_update_job_status PASSED [ 21%]
+tests/test_database_repositories.py::TestJobRepository::test_complete_job PASSED [ 26%]
+tests/test_database_repositories.py::TestJobRepository::test_fail_job PASSED [ 31%]
+tests/test_database_repositories.py::TestJobRepository::test_delete_old_jobs PASSED [ 36%]
+tests/test_database_repositories.py::TestJobRepository::test_get_all_jobs PASSED [ 42%]
+tests/test_database_repositories.py::TestJobRepository::test_get_jobs_by_status PASSED [ 47%]
+tests/test_database_repositories.py::TestTutorialRepository::test_create_tutorial PASSED [ 52%]
+tests/test_database_repositories.py::TestTutorialRepository::test_get_tutorial_by_id PASSED [ 57%]
+tests/test_database_repositories.py::TestTutorialRepository::test_get_tutorial_by_job PASSED [ 63%]
+tests/test_database_repositories.py::TestTutorialRepository::test_add_tutorial_step PASSED [ 68%]
+tests/test_database_repositories.py::TestTutorialRepository::test_get_tutorial_steps PASSED [ 73%]
+tests/test_database_repositories.py::TestTutorialRepository::test_update_tutorial PASSED [ 78%]
+tests/test_database_repositories.py::TestTutorialRepository::test_delete_tutorial PASSED [ 84%]
+tests/test_database_repositories.py::TestTutorialRepository::test_get_all_tutorials PASSED [ 89%]
+tests/test_database_repositories.py::TestRepositoryIntegration::test_job_to_tutorial_workflow PASSED [ 94%]
+tests/test_database_repositories.py::TestRepositoryIntegration::test_cascade_delete PASSED [100%]
+
+============================== warnings summary ===============================
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\pydantic\_internal\_config.py:268: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+tests/test_database_repositories.py: 104 warnings
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\sqlalchemy\sql\schema.py:3592: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/test_database_repositories.py::TestJobRepository::test_complete_job
+tests/test_database_repositories.py::TestJobRepository::test_get_jobs_by_status
+tests/test_database_repositories.py::TestRepositoryIntegration::test_job_to_tutorial_workflow
+  c:\Users\PMLS\Desktop\project v2t\backend\repositories\job_repository.py:131: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    job.completed_at = datetime.utcnow()
+
+tests/test_database_repositories.py::TestJobRepository::test_delete_old_jobs
+  C:\Users\PMLS\Desktop\project v2t\backend\tests\test_database_repositories.py:104: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    created_at=datetime.utcnow() - timedelta(days=35),
+
+tests/test_database_repositories.py::TestJobRepository::test_delete_old_jobs
+  c:\Users\PMLS\Desktop\project v2t\backend\repositories\job_repository.py:238: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    cutoff_date = datetime.utcnow() - timedelta(days=days_old)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 19 passed, 110 warnings in 6.33s =======================
+
+▶ Integration Tests...
+✓ Integration Tests - PASSED
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-7.4.3, pluggy-1.6.0 -- C:\Users\PMLS\Desktop\project v2t\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: c:\Users\PMLS\Desktop\project v2t\backend
+plugins: anyio-3.7.1, asyncio-0.21.1, cov-4.1.0
+asyncio: mode=Mode.STRICT
+collecting ... collected 10 items
+
+tests/test_database_integration.py::TestVideoProcessingAPI::test_process_video_creates_job PASSED [ 10%]
+tests/test_database_integration.py::TestStatusAPI::test_get_status_existing_job PASSED [ 20%]
+tests/test_database_integration.py::TestStatusAPI::test_get_status_nonexistent_job PASSED [ 30%]
+tests/test_database_integration.py::TestStatusAPI::test_get_status_invalid_job_id PASSED [ 40%]
+tests/test_database_integration.py::TestTutorialAPI::test_get_tutorial_completed_job PASSED [ 50%]
+tests/test_database_integration.py::TestTutorialAPI::test_get_tutorial_incomplete_job PASSED [ 60%]
+tests/test_database_integration.py::TestTutorialAPI::test_get_tutorial_data PASSED [ 70%]
+tests/test_database_integration.py::TestDatabaseIntegration::test_full_job_lifecycle PASSED [ 80%]
+tests/test_database_integration.py::TestDatabaseIntegration::test_concurrent_jobs PASSED [ 90%]
+tests/test_database_integration.py::TestDatabaseIntegration::test_tutorial_with_many_steps PASSED [100%]
+
+============================== warnings summary ===============================
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\pydantic\_internal\_config.py:268: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+tests/test_database_integration.py: 206 warnings
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\sqlalchemy\sql\schema.py:3592: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/test_database_integration.py::TestTutorialAPI::test_get_tutorial_completed_job
+tests/test_database_integration.py::TestTutorialAPI::test_get_tutorial_data
+tests/test_database_integration.py::TestDatabaseIntegration::test_full_job_lifecycle
+tests/test_database_integration.py::TestDatabaseIntegration::test_concurrent_jobs
+tests/test_database_integration.py::TestDatabaseIntegration::test_concurrent_jobs
+  c:\Users\PMLS\Desktop\project v2t\backend\repositories\job_repository.py:131: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    job.completed_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 10 passed, 214 warnings in 5.33s =======================
+
+
+======================================================================
+  TEST SUMMARY
+======================================================================
+
+Total Checks: 5
+Passed: 5
+Failed: 0
+
+✓ imports
+✓ database
+✓ tests/test_database_models.py
+✓ tests/test_database_repositories.py
+✓ tests/test_database_integration.py
+
+======================================================================
+  🎉 ALL DATABASE TESTS PASSED! 🎉
+  Ready for PR submission
+======================================================================

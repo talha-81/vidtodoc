@@ -1,0 +1,40 @@
+(venv) PS C:\Users\PMLS\Desktop\project v2t\backend> python -m pytest tests/test_user.py::TestGetUserHistory::test_get_history_success -v
+======================================== test session starts ========================================
+platform win32 -- Python 3.12.10, pytest-7.4.3, pluggy-1.6.0 -- C:\Users\PMLS\Desktop\project v2t\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\PMLS\Desktop\project v2t\backend
+plugins: anyio-3.7.1, asyncio-0.21.1, cov-4.1.0
+asyncio: mode=Mode.STRICT
+collected 1 item                                                                                     
+
+tests/test_user.py::TestGetUserHistory::test_get_history_success PASSED                        [100%]
+
+========================================= warnings summary ========================================== 
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+..\venv\Lib\site-packages\pydantic\_internal\_config.py:268
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\pydantic\_internal\_config.py:268: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+tests/test_user.py: 34 warnings
+  C:\Users\PMLS\Desktop\project v2t\venv\Lib\site-packages\sqlalchemy\sql\schema.py:3592: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/test_user.py::TestGetUserHistory::test_get_history_success
+  C:\Users\PMLS\Desktop\project v2t\backend\core\security.py:64: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + expires_delta
+
+tests/test_user.py::TestGetUserHistory::test_get_history_success
+  C:\Users\PMLS\Desktop\project v2t\backend\core\security.py:119: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+
+tests/test_user.py::TestGetUserHistory::test_get_history_success
+  C:\Users\PMLS\Desktop\project v2t\backend\api\auth.py:140: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    refresh_token_expires = datetime.utcnow() + timedelta(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================== 1 passed, 43 warnings in 3.63s =================================== 
+(venv) PS C:\Users\PMLS\Desktop\project v2t\backend> 

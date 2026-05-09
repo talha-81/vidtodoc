@@ -1,0 +1,31 @@
+======================================== test session starts ========================================
+platform win32 -- Python 3.12.10, pytest-7.4.3, pluggy-1.6.0 -- C:\Users\PMLS\Desktop\project v2t\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\PMLS\Desktop\project v2t\backend\tests
+configfile: pytest.ini
+plugins: anyio-3.7.1, asyncio-0.21.1, cov-4.1.0
+asyncio: mode=Mode.STRICT
+collected 20 items                                                                                   
+
+tests\integration\test_security.py::TestAuthBypass::test_access_protected_endpoint_without_token PASSED [  5%]
+tests\integration\test_security.py::TestAuthBypass::test_access_with_invalid_token PASSED      [ 10%]
+tests\integration\test_security.py::TestAuthBypass::test_access_with_expired_token PASSED      [ 15%]
+tests\integration\test_security.py::TestAuthBypass::test_token_missing_required_claims PASSED  [ 20%]
+tests\integration\test_security.py::TestAuthBypass::test_tampered_token_signature PASSED       [ 25%]
+tests\integration\test_security.py::TestAuthBypass::test_access_admin_endpoint_as_regular_user PASSED [ 30%]
+tests\integration\test_security.py::TestInputValidation::test_invalid_email_format PASSED      [ 35%]
+tests\integration\test_security.py::TestInputValidation::test_weak_password PASSED             [ 40%]
+tests\integration\test_security.py::TestInputValidation::test_invalid_username_format PASSED   [ 45%]
+tests\integration\test_security.py::TestInputValidation::test_invalid_youtube_url SKIPPED      [ 50%]
+tests\integration\test_security.py::TestInputValidation::test_oversized_input PASSED           [ 55%]
+tests\integration\test_security.py::TestSQLInjection::test_sql_injection_in_search SKIPPED     [ 60%]
+tests\integration\test_security.py::TestSQLInjection::test_sql_injection_in_login PASSED       [ 65%]
+tests\integration\test_security.py::TestSecurityHeaders::test_security_headers_present PASSED  [ 70%]
+tests\integration\test_security.py::TestSecurityHeaders::test_hsts_header_when_enabled PASSED  [ 75%]
+tests\integration\test_security.py::TestRateLimiting::test_rate_limit_on_registration PASSED   [ 80%]
+tests\integration\test_security.py::TestRateLimiting::test_rate_limit_on_login PASSED          [ 85%]
+tests\integration\test_security.py::TestCORSConfiguration::test_cors_allows_configured_origins PASSED [ 90%]
+tests\integration\test_security.py::TestTokenSecurity::test_refresh_token_rotation SKIPPED     [ 95%]
+tests\integration\test_security.py::TestTokenSecurity::test_token_reuse_after_logout SKIPPED   [100%]
+
+================================== 16 passed, 4 skipped in 20.12s =================================== 

@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+
+:root {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --accent-primary: #1e40af;
+    --accent-secondary: #0b1120;
+    --accent-hover: #1e3a8a;
+    --sidebar-bg: #0b1120;
+}
+
+/* Dark mode variables - controlled by .dark class */
+.dark {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --accent-primary: #3b82f6;
+    --accent-secondary: #1d4ed8;
+    --accent-hover: #2563eb;
+    --sidebar-bg: #0f172a;
+
+    /* Toastify dark override */
+    --toastify-color-light: #1e293b;
+    --toastify-text-color-light: #f1f5f9;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base transitions for themeable elements */
+.card,
+.header,
+.sidebar,
+header,
+main,
+aside,
+footer,
+nav,
+button,
+a,
+input,
+textarea {
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scroll margin for anchored elements */
+.scroll-mt-6 {
+    scroll-margin-top: 1.5rem;
+}
+
+/* Prose styling for tutorial content */
+.prose {
+    max-width: 65ch;
+}
+
+.prose p {
+    margin-top: 1em;
+    margin-bottom: 1em;
+}
+
+.prose img {
+    margin-top: 1.5em;
+    margin-bottom: 1.5em;
+}
+
+/* Loading skeleton animation */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-shimmer {
+    animation: shimmer 2s infinite;
+    background: linear-gradient(to right,
+            var(--bg-secondary) 0%,
+            var(--border-color) 20%,
+            var(--bg-secondary) 40%,
+            var(--bg-secondary) 100%);
+    background-size: 1000px 100%;
+}
+
+/* Transition utilities */
+.transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+/* Image loading states */
+img {
+    image-rendering: auto;
+}
+
+img[loading="lazy"] {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+img[loading="lazy"].loaded {
+    opacity: 1;
+}
+
+/* Custom focus styles for accessibility */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Custom cards */
+.emerald-card {
+    background-color: var(--bg-card);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.emerald-card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.1);
+}
+
+/* Sidebar styling */
+.sidebar-link-active {
+    background-color: var(--accent-secondary);
+    color: white;
+}
+
+.sidebar-link:hover {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--accent-primary);
+}
+
+/* Smooth hover transitions */
+.hover-lift {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Progress bar animation */
+@keyframes progress {
+    0% {
+        width: 0%;
+    }
+}
+
+.progress-bar {
+    animation: progress 0.5s ease-out;
+}
+
+/* Success checkmark animation */
+@keyframes checkmark {
+    0% {
+        stroke-dashoffset: 100;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+.checkmark {
+    stroke-dasharray: 100;
+    animation: checkmark 0.5s ease-in-out forwards;
+}
+
+/* Fade in animation for content */
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Slide in animation for steps */
+.slide-in {
+    animation: slideIn 0.4s ease-out;
+}
+
+/* Custom gradient backgrounds */
+.gradient-blue {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-green {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+.gradient-purple {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+/* Typography improvements */
+.text-balance {
+    text-wrap: balance;
+}
+
+/* Custom shadows */
+.shadow-soft {
+    box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-glow {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Responsive video embeds */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Toastify Customization */
+:root {
+    --toastify-color-dark: var(--bg-secondary);
+    --toastify-color-success: var(--accent-primary);
+    --toastify-color-error: #ef4444;
+    --toastify-color-warning: #f59e0b;
+    --toastify-color-info: #3b82f6;
+    --toastify-font-family: inherit;
+    --toastify-toast-min-height: 72px;
+    --toastify-toast-width: 360px;
+}
+
+.Toastify__toast {
+    border-radius: 1.25rem !important;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+    font-weight: 600 !important;
+    padding: 1rem !important;
+}
+
+.Toastify__toast--success {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.Toastify__toast--success .Toastify__toast-icon svg {
+    fill: var(--accent-primary) !important;
+}
+
+.Toastify__toast--error {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.Toastify__toast--error .Toastify__toast-icon svg {
+    fill: #ef4444 !important;
+}
+
+.Toastify__progress-bar--success {
+    background: var(--accent-primary) !important;
+}
+
+.Toastify__toast-theme--dark {
+    background: var(--bg-secondary) !important;
+}
